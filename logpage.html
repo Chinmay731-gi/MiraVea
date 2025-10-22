@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="logpage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/fontawesome.min.css">
+    <title>SignIn/SignUp</title>
+</head>
+<body>
+    <div class="return"><a href="index.html"><i class="fas fa-arrow-left"></i> Return to Home</a></div>
+    <div class="form-container">
+        <div class="form-stack">
+            <div id="signInForm" class="form-content">
+                <div class="SignIn">
+                    <h1>MiraVea</h1>
+                    <br>
+                    <h4>Welcome to elegance</h4>
+                    <div class="toggle-tabs">
+                        <h2 id="signInTab" class="toggle-tab">Sign In</h2>
+                        <h2 id="signUpTab" class="toggle-tab">Sign Up</h2>
+                    </div>
+                    <form>
+                        <br>
+                        <div class="input-container">
+                            <p>Email</p>
+                            <input type="text" placeholder="Enter your email" required>
+                        </div>
+                        <br>
+                        <div class="input-container">
+                            <p>Password</p> 
+                            <span class="toggle-password" onclick="togglePasswordVisibility()" style="cursor:pointer;">
+                            <div style="position: relative; display: flex; align-items: center;">
+                                <input type="password" id="password" placeholder="Password" required style="padding-right: 35px;">
+                                <i class="fas fa-eye" id="togglePasswordIcon" style="position: absolute; right: 10px; cursor: pointer;"></i>
+                            </div>
+                            </span>
+                        </div>
+                        <br>
+                          <div class="forgot-password">
+                            <a href="#">Forgot Password?</a>
+                        </div>
+                        <br>
+                        <button type="submit">Sign In to MiraVea</button>
+                        <br>
+                        <div class="social-login">
+                            <p>Or continue with</p>
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i> Facebook</a>
+                            <a href="#" class="social-icon"><i class="fab fa-google"></i> Google</a>
+                        </div>
+                        <br>
+                    </form>
+                </div>
+            </div>
+            <div id="signUpForm" class="form-content active">
+                <div class="signup">
+                    <h1>MiraVea</h1>
+                    <br>
+                    <h4>Welcome to elegance</h4>
+                    <div class="toggle-tabs">
+                        <h2 id="signInTab2" class="toggle-tab">Sign In</h2>
+                        <h2 id="signUpTab2" class="toggle-tab active">Sign Up</h2>
+                    </div>
+                    <form>
+                        <br>
+                        <div class="input-container">
+                            <p>Email</p>
+                            <input type="text" placeholder="Enter your email" required>
+                        </div>
+                        <br>
+                        <div class="input-container">
+                            <p>Username</p>
+                            <input type="text" placeholder="Enter your username" required>
+                        </div>
+                        <br>
+                        <div class="input-container">
+                            <p>Phone Number</p>
+                            <input type="text" placeholder="Enter your phone number" required>
+                        </div>
+                        <br>
+                        <div class="input-container">
+                            <p>Full Name</p>
+                            <input type="text" placeholder="Enter your full name" required>
+                        </div>
+                        <br>
+                        <div class="input-container">
+                            <p>Date of Birth</p>
+                            <input type="date" placeholder="Enter your date of birth" required>
+                        </div>
+                        <br>
+                        <div class="input-container">
+                            <p>Password</p> 
+                            <span class="toggle-password" onclick="togglePasswordVisibility()" style="cursor:pointer;">
+                            <div style="position: relative; display: flex; align-items: center;">
+                                <input type="password" id="signupPassword" placeholder="Password" required style="padding-right: 35px;">
+                                <i class="fas fa-eye" id="signupTogglePasswordIcon" style="position: absolute; right: 10px; cursor: pointer;"></i>
+                            </div>
+                            </span>
+                        </div>
+                        <br>
+                        <div class="input-container">
+                            <p>Confirm Password</p>
+                            <span class="toggle-password" onclick="toggleConfirmPasswordVisibility()" style="cursor:pointer;">
+                            <div style="position: relative; display: flex; align-items: center;">
+                                <input type="password" id="confirmPassword" placeholder="Confirm Password" required style="padding-right: 35px;">
+                                <i class="fas fa-eye" id="confirmTogglePasswordIcon" style="position: absolute; right: 10px; cursor: pointer;"></i>
+                            </div>
+                            </span>
+                        </div>  
+                        <br>
+                        <button type="submit">Sign Up to MiraVea</button>
+                        <br>
+                        <div class="social-login">
+                            <p>Or continue with</p>
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i> Facebook</a>
+                            <a href="#" class="social-icon"><i class="fab fa-google"></i> Google</a>
+                        </div>
+                        <br>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="logpage.js"></script>
+    <script>
+        // Password toggle for sign in
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const icon = document.getElementById('togglePasswordIcon');
+            if (passwordInput && icon) {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            }
+            // For sign up password
+            const signupPasswordInput = document.getElementById('signupPassword');
+            const signupIcon = document.getElementById('signupTogglePasswordIcon');
+            if (signupPasswordInput && signupIcon) {
+                if (signupPasswordInput.type === 'password') {
+                    signupPasswordInput.type = 'text';
+                    signupIcon.classList.remove('fa-eye');
+                    signupIcon.classList.add('fa-eye-slash');
+                } else {
+                    signupPasswordInput.type = 'password';
+                    signupIcon.classList.remove('fa-eye-slash');
+                    signupIcon.classList.add('fa-eye');
+                }
+            }
+        }
+        // Password toggle for confirm password
+        function toggleConfirmPasswordVisibility() {
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const confirmIcon = document.getElementById('confirmTogglePasswordIcon');
+            if (confirmPasswordInput && confirmIcon) {
+                if (confirmPasswordInput.type === 'password') {
+                    confirmPasswordInput.type = 'text';
+                    confirmIcon.classList.remove('fa-eye');
+                    confirmIcon.classList.add('fa-eye-slash');
+                } else {
+                    confirmPasswordInput.type = 'password';
+                    confirmIcon.classList.remove('fa-eye-slash');
+                    confirmIcon.classList.add('fa-eye');
+                }
+            }
+        }
+
+        function getTabFormPairs() {
+            const tabSets = document.querySelectorAll('.toggle-tabs');
+            const pairs = [];
+            tabSets.forEach(tabSet => {
+                const tabs = tabSet.querySelectorAll('.toggle-tab');
+                const formContent = tabSet.closest('.form-content');
+                const allForms = Array.from(document.querySelectorAll('.form-content'));
+                const otherForm = allForms.find(f => f !== formContent);
+                let signInTab, signUpTab;
+                tabs.forEach(tab => {
+                    if (tab.textContent.trim().toLowerCase() === 'sign in') signInTab = tab;
+                    if (tab.textContent.trim().toLowerCase() === 'sign up') signUpTab = tab;
+                });
+                if (signInTab && signUpTab && formContent && otherForm) {
+                    pairs.push({
+                        signInTab,
+                        signUpTab,
+                        signInForm: document.getElementById('signInForm'),
+                        signUpForm: document.getElementById('signUpForm')
+                    });
+                }
+            });
+            return pairs;
+        }
+
+        function activateSignIn() {
+            document.getElementById('signInForm').classList.add('active');
+            document.getElementById('signUpForm').classList.remove('active');
+            getTabFormPairs().forEach(pair => {
+                pair.signInTab.classList.add('active');
+                pair.signUpTab.classList.remove('active');
+            });
+        }
+        function activateSignUp() {
+            document.getElementById('signUpForm').classList.add('active');
+            document.getElementById('signInForm').classList.remove('active');
+            getTabFormPairs().forEach(pair => {
+                pair.signUpTab.classList.add('active');
+                pair.signInTab.classList.remove('active');
+            });
+        }
+
+        getTabFormPairs().forEach(pair => {
+            pair.signInTab.addEventListener('click', activateSignIn);
+            pair.signUpTab.addEventListener('click', activateSignUp);
+        });
+
+        activateSignUp();
+    </script>
+</body>
+</html>
